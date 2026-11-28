@@ -98,7 +98,7 @@ namespace AuroriaWebserver
                 response.OutputStream.Close();
             }
 
-            if (AbsolutePath.Equals("/asset/") || AbsolutePath.Equals("/asset"))
+            if (AbsolutePath.Equals("/asset/") || AbsolutePath.Equals("/asset")) 
             {
                 AssetDelivery.HandleDelivery(context);
             }
