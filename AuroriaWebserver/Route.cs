@@ -131,6 +131,13 @@ namespace AuroriaWebserver
                 context.Response.OutputStream.Close();
             }
 
+            if (AbsolutePath.Equals("/game/logout.ashx"))
+            {
+                context.Response.StatusCode = 200;
+                context.Response.ContentLength64 = 0;
+                context.Response.OutputStream.Close();
+            }
+
             if (AbsolutePath.Equals("/analytics/measurement.ashx"))
             {
                 context.Response.StatusCode = 200;
