@@ -535,13 +535,13 @@ namespace Auroria.NT
 
             if (HostingTypeBox.SelectedItem.ToString() == "3D Host (default)")
             {
-                host3d = true;
+                host3d = false;
                 ProcessLauncher.LaunchClient(ProcessTypes.Host, host3d);
                 return;
             }
             else if (HostingTypeBox.SelectedItem.ToString() == "No 3D")
             {
-                host3d = false;
+                host3d = true;
                 ProcessLauncher.LaunchClient(ProcessTypes.Host, host3d);
                 return;
             }
