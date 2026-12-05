@@ -10,10 +10,13 @@ namespace AuroriaWebserver
 {
     internal static class flags
     {
-        static string ClientAppSettingsFlag = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client, "flags", "ClientAppSettings.json");
-        static string ClientSharedSettingsFlag = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client, "flags", "ClientSharedSettings.json");
+        static string ClientAppSettingsFlag = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client, "Flags", "ClientAppSettings.json");
+        static string ClientSharedSettingsFlag = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client, "Flags", "ClientSharedSettings.json");
         public static void SetFlags(HttpListenerContext context, string Setting)
         {
+            Console.WriteLine("Received request for Setting: " + Setting);
+            Console.WriteLine("Fast Flags Path: " + ClientAppSettingsFlag);
+            Console.WriteLine("Fast Flags Path (again): " + ClientSharedSettingsFlag);
             if (!File.Exists(ClientAppSettingsFlag) || !File.Exists(ClientSharedSettingsFlag))
             {
                 Console.WriteLine("Flags files not found. or client does not support fflags");
@@ -35,8 +38,6 @@ namespace AuroriaWebserver
             {
                 throw new Exception("Invalid Setting");
             }
-
-            Console.WriteLine("Setting request: " + Setting);
             byte[] buffer = Encoding.UTF8.GetBytes(set);
             context.Response.ContentType = "application/json";
             context.Response.ContentLength64 = buffer.Length;
