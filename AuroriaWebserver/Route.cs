@@ -152,6 +152,11 @@ namespace AuroriaWebserver
                 Console.WriteLine("Responded with UserID: " + ResponseUserId);
             }
 
+            if (AbsolutePath.Equals("/setting/quietget/{setting}"))
+            {
+                //do ts later noob
+            }
+
             if (AbsolutePath.Equals("/analytics/measurement.ashx"))
             {
                 context.Response.StatusCode = 200;

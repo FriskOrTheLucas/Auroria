@@ -60,6 +60,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Route.cs" />
+    <Compile Include="Setting\flags.cs" />
     <Compile Include="staticHTML\StaticAssetsHandler.cs" />
   </ItemGroup>
   <ItemGroup>
