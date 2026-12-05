@@ -105,6 +105,42 @@ namespace Auroria.NT.ClientStuff
                 }
             }
 
+            if (LaunchType == ProcessTypes.PlayerHost)
+            {
+                if (string.IsNullOrEmpty(ClientSettings.Host2.Client))
+                {
+                    MessageBox.Show("The selected client does not have a player.");
+                    return;
+                }
+
+                string text1 = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client);
+                string text2 = Path.Combine(text1, ClientSettings.Host2.Directory);
+                if (!Directory.Exists(text2))
+                {
+                    MessageBox.Show($"Failed to get client host folder {text2}, Directory does not exist.");
+                }
+                string fullclientdir = Path.Combine(text2, ClientSettings.Host2.Client);
+                if (!File.Exists(fullclientdir))
+                {
+                    MessageBox.Show($"Failed to get client executable {fullclientdir}, Directory does not exist.");
+                }
+
+                string args = CreateURL.CreateGameServURL(ushort.Parse(serverport));
+
+                try
+                {
+                    Process LaunchedProcess = new Process();
+                    LaunchedProcess.StartInfo.FileName = fullclientdir;
+                    LaunchedProcess.StartInfo.WorkingDirectory = text2;
+                    LaunchedProcess.StartInfo.Arguments = string.Format(ClientSettings.Host2.Arguments, args);
+                    LaunchedProcess.Start();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to launch client, error: {ex}");
+                }
+            }
+
             if (LaunchType == ProcessTypes.Studio)
             {
                 if (string.IsNullOrEmpty(ClientSettings.Studio.Client))

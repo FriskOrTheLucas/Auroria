@@ -4,8 +4,10 @@
     {
         Play,
         Host,
+        PlayerHost,
         RCCService,
         Render,
         Studio
+            
     }
 }

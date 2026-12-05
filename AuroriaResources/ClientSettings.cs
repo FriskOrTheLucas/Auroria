@@ -107,6 +107,13 @@ namespace AuroriaResources
             public static string Arguments => GetNestedInfo("Host", "Arguments");
         }
 
+        public class Host2
+        {
+            public static string Directory => GetNestedInfo("Host2", "Directory");
+            public static string Client => GetNestedInfo("Host2", "Name");
+            public static string Arguments => GetNestedInfo("Host2", "Arguments");
+        }
+
         public class Studio
         {
             public static string Directory => GetNestedInfo("Studio", "Directory");
@@ -118,6 +125,7 @@ namespace AuroriaResources
         {
             public static bool WillDieOnRedirect => GetClientAbility("WillDieOnRedirect");
             public static bool threedHosting => GetClientAbility("3DNo3D");
+            public static bool PlayerHosting => GetClientAbility("PlayerHost");
         }
 
         public static SignatureType ClientSignature()
