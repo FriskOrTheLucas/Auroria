@@ -152,13 +152,13 @@ namespace AuroriaWebserver
                 Console.WriteLine("Responded with UserID: " + ResponseUserId);
             }
 
-            if (AbsolutePath.Equals("/setting/quietget/clientappsettings"))
+            if (AbsolutePath.Equals("/setting/quietget/clientappsettings/"))
             {
                 Console.WriteLine("fflags requested");
                 flags.SetFlags(context, "ClientAppSettings");
             }
 
-            if (AbsolutePath.Equals("/setting/quietget/clientsharedsettings"))
+            if (AbsolutePath.Equals("/setting/quietget/clientsharedsettings/"))
             {
                 Console.WriteLine("fflags requested");
                 flags.SetFlags(context, "ClientSharedSettings");
