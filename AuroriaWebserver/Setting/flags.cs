@@ -4,14 +4,45 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using AuroriaResources;
+using System.IO;
 
-namespace AuroriaWebserver.Setting
+namespace AuroriaWebserver
 {
-    internal class flags
+    internal static class flags
     {
-        public void SetFlags(HttpListenerContext context, string Setting)
+        static string ClientAppSettingsFlag = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client, "flags", "ClientAppSettings.json");
+        static string ClientSharedSettingsFlag = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client, "flags", "ClientSharedSettings.json");
+        public static void SetFlags(HttpListenerContext context, string Setting)
         {
+            if (!File.Exists(ClientAppSettingsFlag) || !File.Exists(ClientSharedSettingsFlag))
+            {
+                Console.WriteLine("Flags files not found. or client does not support fflags");
+                context.Response.StatusCode = 404;
+                context.Response.Close();
+                return;
+            }
 
+            string set;
+            if (Setting == "ClientAppSettings")
+            {
+                set = File.ReadAllText(ClientAppSettingsFlag);
+            }
+            else if (Setting == "ClientSharedSettings")
+            {
+                set = File.ReadAllText(ClientSharedSettingsFlag);
+            }
+            else
+            {
+                throw new Exception("Invalid Setting");
+            }
+
+            Console.WriteLine("Setting request: " + Setting);
+            byte[] buffer = Encoding.UTF8.GetBytes(set);
+            context.Response.ContentType = "application/json";
+            context.Response.ContentLength64 = buffer.Length;
+            context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+            context.Response.OutputStream.Close();
+            Console.WriteLine("Responded with Setting: " + Setting);
         }
     }
 }
