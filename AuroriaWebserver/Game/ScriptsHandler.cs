@@ -101,7 +101,7 @@ namespace AuroriaWebserver.Game
                 HttpListenerRequest request = context.Request;
                 HttpListenerResponse response = context.Response;
 
-                Console.WriteLine("Join URL was called!");
+                Console.WriteLine("Studio.ashx URL was called!");
                 Console.WriteLine("Getting Client Script: " + ClientSettings.StudioScript);
                 string ReadStudio = File.ReadAllText(ClientSettings.StudioScript);
                 string script = ScriptSign.SignScript(ReadStudio, "");
@@ -116,8 +116,8 @@ namespace AuroriaWebserver.Game
             catch (Exception ex)
             {
                 HttpListenerResponse response = context.Response;
-                Console.WriteLine("Error in HandleJoin: " + ex.Message);
-                byte[] buffer = Encoding.UTF8.GetBytes("An unexpected error occured when getting the visit script: " + ex.Message);
+                Console.WriteLine("Error in HandleStudio: " + ex.Message);
+                byte[] buffer = Encoding.UTF8.GetBytes("An unexpected error occured when getting the studio script: " + ex.Message);
                 response.ContentLength64 = buffer.Length;
                 response.OutputStream.Write(buffer, 0, buffer.Length);
                 response.OutputStream.Close();
