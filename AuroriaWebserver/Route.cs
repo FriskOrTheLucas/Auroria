@@ -6,6 +6,8 @@ using System;
 using System.Net;
 using System.Text;
 using System.IO;
+using AuroriaResources;
+using System.Diagnostics;
 
 
 namespace AuroriaWebserver
@@ -136,6 +138,18 @@ namespace AuroriaWebserver
                 context.Response.StatusCode = 200;
                 context.Response.ContentLength64 = 0;
                 context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/game/getcurrentuser.ashx"))
+            {
+                Console.WriteLine("Get Current User Request");
+                context.Response.StatusCode = 200;
+                string ResponseUserId = PlayerSettings.ID;
+                byte[] buffer = Encoding.UTF8.GetBytes(ResponseUserId);
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                context.Response.OutputStream.Close();
+                Console.WriteLine("Responded with UserID: " + ResponseUserId);
             }
 
             if (AbsolutePath.Equals("/analytics/measurement.ashx"))
