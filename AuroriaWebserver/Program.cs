@@ -16,7 +16,6 @@ namespace AuroriaWebserver
             Server.Prefixes.Add("http://api.roblox.com/");
             Server.Prefixes.Add("http://versioncompatibility.api.roblox.com/");
             Server.Prefixes.Add("http://clientsettings.api.roblox.com/");
-            Server.Prefixes.Add("https://clientsettings.api.roblox.com/");
 
             Server.Start();
 

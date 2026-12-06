@@ -351,6 +351,7 @@ namespace Auroria.NT
             LoadAvatarItm(HeadSlot1, "Head", "charhead");
 
             ShowWebserverBool.Checked = PlayerSettings.ShowWebserver;
+            NewLoadingScreen2014.Checked = PlayerSettings.New2014Screen;
         }
 
         public void SaveLoadedItm(string itemname, string id)

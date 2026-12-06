@@ -39,14 +39,14 @@ namespace AuroriaWebserver
                 throw new Exception("Invalid Setting");
             }
 
-            if (PlayerSettings.New2014Screen == true)
+            if (PlayerSettings.New2014Screen == true && ClientSettings.Ability.SupportsLoadingScreen == true)
             {
-                set = set.Replace("{NewLoadingScreen}", "true");
+                set = set.Replace("{NewLoadingScreen}", "True");
                 Console.WriteLine("New Loading Screen is enabled"); 
             }
             else
             {
-               set = set.Replace("{NewLoadingScreen}", "false");
+               set = set.Replace("{NewLoadingScreen}", "False");
                Console.WriteLine("New Loading Screen is disabled");
             }
 

@@ -30,6 +30,16 @@ namespace AuroriaWebserver.Game
                 Console.WriteLine("Recevied Charapp URL: " + PathHelper.GenerateCharacterAppearance);
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{ip}", ip);
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{port}", port);
+                if (PlayerSettings.New2014Screen == true)
+                {
+                    ReadWriteJoinscript = ReadWriteJoinscript.Replace("{NewLoadingScreen}", "True");
+                    Console.WriteLine("New Loading Screen is enabled");
+                }
+                else
+                {
+                    ReadWriteJoinscript = ReadWriteJoinscript.Replace("{NewLoadingScreen}", "False");
+                    Console.WriteLine("New Loading Screen is disabled");
+                }
                 Console.WriteLine("Rewriting script values..");
 
                 string responseString = ScriptSign.SignScript(ReadWriteJoinscript, "");

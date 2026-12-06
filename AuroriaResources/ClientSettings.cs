@@ -126,6 +126,7 @@ namespace AuroriaResources
             public static bool WillDieOnRedirect => GetClientAbility("WillDieOnRedirect");
             public static bool threedHosting => GetClientAbility("3DNo3D");
             public static bool PlayerHosting => GetClientAbility("PlayerHost");
+            public static bool SupportsLoadingScreen => GetClientAbility("NewLoadingScreen");
         }
 
         public static SignatureType ClientSignature()
