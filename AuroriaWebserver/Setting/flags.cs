@@ -38,6 +38,18 @@ namespace AuroriaWebserver
             {
                 throw new Exception("Invalid Setting");
             }
+
+            if (PlayerSettings.New2014Screen == true)
+            {
+                set = set.Replace("{NewLoadingScreen}", "true");
+                Console.WriteLine("New Loading Screen is enabled"); 
+            }
+            else
+            {
+               set = set.Replace("{NewLoadingScreen}", "false");
+               Console.WriteLine("New Loading Screen is disabled");
+            }
+
             byte[] buffer = Encoding.UTF8.GetBytes(set);
             context.Response.ContentType = "application/json";
             context.Response.ContentLength64 = buffer.Length;

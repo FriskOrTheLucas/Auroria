@@ -119,6 +119,8 @@
             this.MOTD = new System.Windows.Forms.Label();
             this.BackgroundBox = new System.Windows.Forms.PictureBox();
             this.StudioButton = new System.Windows.Forms.Button();
+            this.ClientGroupBox = new System.Windows.Forms.GroupBox();
+            this.NewLoadingScreen2014 = new System.Windows.Forms.CheckBox();
             this.AllTabs.SuspendLayout();
             this.PlayTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HostButtonC)).BeginInit();
@@ -146,6 +148,7 @@
             this.CatalogETCGroupbox.SuspendLayout();
             this.CrditTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.BackgroundBox)).BeginInit();
+            this.ClientGroupBox.SuspendLayout();
             this.SuspendLayout();
             // 
             // AllTabs
@@ -801,9 +804,9 @@
             this.AuroriaBuildNumber.ForeColor = System.Drawing.SystemColors.ControlText;
             this.AuroriaBuildNumber.Location = new System.Drawing.Point(12, 74);
             this.AuroriaBuildNumber.Name = "AuroriaBuildNumber";
-            this.AuroriaBuildNumber.Size = new System.Drawing.Size(194, 22);
+            this.AuroriaBuildNumber.Size = new System.Drawing.Size(251, 22);
             this.AuroriaBuildNumber.TabIndex = 4;
-            this.AuroriaBuildNumber.Text = "Auroria Version: 0.1";
+            this.AuroriaBuildNumber.Text = "Auroria Version: 0.2 Alpha";
             // 
             // OSverText
             // 
@@ -911,6 +914,7 @@
             // 
             // LauncherSettings
             // 
+            this.LauncherSettings.Controls.Add(this.ClientGroupBox);
             this.LauncherSettings.Controls.Add(this.groupBox2);
             this.LauncherSettings.Location = new System.Drawing.Point(4, 29);
             this.LauncherSettings.Name = "LauncherSettings";
@@ -928,7 +932,7 @@
             this.groupBox2.ForeColor = System.Drawing.SystemColors.ActiveCaption;
             this.groupBox2.Location = new System.Drawing.Point(6, 6);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(463, 158);
+            this.groupBox2.Size = new System.Drawing.Size(463, 75);
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Webserver";
@@ -1199,6 +1203,31 @@
             this.StudioButton.UseVisualStyleBackColor = false;
             this.StudioButton.Click += new System.EventHandler(this.StudioButton_Click);
             // 
+            // ClientGroupBox
+            // 
+            this.ClientGroupBox.Controls.Add(this.NewLoadingScreen2014);
+            this.ClientGroupBox.Font = new System.Drawing.Font("Comic Sans MS", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ClientGroupBox.ForeColor = System.Drawing.SystemColors.ActiveCaption;
+            this.ClientGroupBox.Location = new System.Drawing.Point(6, 101);
+            this.ClientGroupBox.Name = "ClientGroupBox";
+            this.ClientGroupBox.Size = new System.Drawing.Size(463, 100);
+            this.ClientGroupBox.TabIndex = 2;
+            this.ClientGroupBox.TabStop = false;
+            this.ClientGroupBox.Text = "Clients";
+            // 
+            // NewLoadingScreen2014
+            // 
+            this.NewLoadingScreen2014.AutoSize = true;
+            this.NewLoadingScreen2014.Font = new System.Drawing.Font("Comic Sans MS", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.NewLoadingScreen2014.ForeColor = System.Drawing.Color.Black;
+            this.NewLoadingScreen2014.Location = new System.Drawing.Point(16, 23);
+            this.NewLoadingScreen2014.Name = "NewLoadingScreen2014";
+            this.NewLoadingScreen2014.Size = new System.Drawing.Size(227, 24);
+            this.NewLoadingScreen2014.TabIndex = 0;
+            this.NewLoadingScreen2014.Text = "New loading screen for 2014";
+            this.NewLoadingScreen2014.UseVisualStyleBackColor = true;
+            this.NewLoadingScreen2014.CheckedChanged += new System.EventHandler(this.NewLoadingScreen2014_CheckedChanged);
+            // 
             // AurNTBase
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -1215,7 +1244,7 @@
             this.MaximizeBox = false;
             this.Name = "AurNTBase";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Auroria  0.1";
+            this.Text = "Auroria  0.2";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.Load += new System.EventHandler(this.AurNTBase_Load);
             this.AllTabs.ResumeLayout(false);
@@ -1252,6 +1281,8 @@
             this.CatalogETCGroupbox.ResumeLayout(false);
             this.CrditTab.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.BackgroundBox)).EndInit();
+            this.ClientGroupBox.ResumeLayout(false);
+            this.ClientGroupBox.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1348,6 +1379,8 @@
         private System.Windows.Forms.ListView HeadsListView;
         private System.Windows.Forms.Label AuroriaBuildNumber;
         private System.Windows.Forms.Label OSverText;
+        private System.Windows.Forms.GroupBox ClientGroupBox;
+        private System.Windows.Forms.CheckBox NewLoadingScreen2014;
     }
 }
 

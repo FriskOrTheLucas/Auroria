@@ -310,7 +310,8 @@ namespace Auroria.NT
                     { "LeftLegcolor", "119" },
                     { "RightArmcolor", "24" },
                     { "RightLegcolor", "119" },
-                    { "Torsocolor", "23" }
+                    { "Torsocolor", "23" },
+                    { "New2014Screen", "false" }
                 };
 
                 File.WriteAllText("PlayerSettings.json", objnw.ToString());
@@ -427,7 +428,8 @@ namespace Auroria.NT
                     { "LeftLegcolor", "119" },
                     { "RightArmcolor", "24" },
                     { "RightLegcolor", "119" },
-                    { "Torsocolor", "23" }
+                    { "Torsocolor", "23" },
+                    { "New2014Screen", "false" }
                 };
 
                 File.WriteAllText("PlayerSettings.json", objnw.ToString());
@@ -771,6 +773,26 @@ namespace Auroria.NT
             }
 
             ProcessLauncher.LaunchClient(ProcessTypes.Studio, false);
+        }
+
+        private void NewLoadingScreen2014_CheckedChanged(object sender, EventArgs e)
+        {
+            if (NewLoadingScreen2014.Checked == true)
+            {
+                string json = File.ReadAllText(InfoFilePath);
+                JObject obj = JObject.Parse(json);
+
+                obj["New2014Screen"] = NewLoadingScreen2014.Checked;
+                File.WriteAllText(InfoFilePath, obj.ToString());
+            }
+            else
+            {
+                string json = File.ReadAllText(InfoFilePath);
+                JObject obj = JObject.Parse(json);
+
+                obj["New2014Screen"] = NewLoadingScreen2014.Checked;
+                File.WriteAllText(InfoFilePath, obj.ToString());
+            }
         }
     }
 }

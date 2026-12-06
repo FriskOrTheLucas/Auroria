@@ -48,5 +48,6 @@ namespace AuroriaResources
         public static string RightArmcolor => GetInfo("RightArmcolor");
         public static string RightLegcolor => GetInfo("RightLegcolor");
         public static string TorsoColor => GetInfo("Torsocolor");
+        public static bool New2014Screen => GetBool("New2014Screen");
     }
 }
