@@ -62,6 +62,7 @@
     <Compile Include="Route.cs" />
     <Compile Include="Setting\flags.cs" />
     <Compile Include="staticHTML\StaticAssetsHandler.cs" />
+    <Compile Include="ToolboxItem.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Auroria .NT\Auroria .NT.csproj">
