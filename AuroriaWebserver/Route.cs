@@ -49,6 +49,16 @@ namespace AuroriaWebserver
                 response.OutputStream.Close();
             }
 
+            if (AbsolutePath.Equals("/ide/css/toolbox.css"))
+            {
+                Console.WriteLine("Toolbox CSS Request sent");
+                HttpListenerResponse response = context.Response;
+                byte[] buffer = File.ReadAllBytes(@"Toolbox\toolbox.css");
+                response.ContentLength64 = buffer.Length;
+                response.OutputStream.Write(buffer, 0, buffer.Length);
+                response.OutputStream.Close();
+            }
+
             if (AbsolutePath.Equals("/staticassets/"))
             {
                 Console.WriteLine("Logo request Sent");
@@ -100,7 +110,7 @@ namespace AuroriaWebserver
                 response.OutputStream.Close();
             }
 
-            if (AbsolutePath.Equals("/asset/") || AbsolutePath.Equals("/asset")) 
+            if (AbsolutePath.Equals("/asset/") || AbsolutePath.Equals("/asset"))
             {
                 AssetDelivery.HandleDelivery(context);
             }
@@ -189,6 +199,12 @@ namespace AuroriaWebserver
                 context.Response.ContentLength64 = buffer.Length;
                 context.Response.OutputStream.Write(buffer, 0, buffer.Length);
                 context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/asset/toolboxitem.ashx"))
+            {
+                Console.WriteLine("Toolbox Item Requested");
+                ToolboxGet.GetToolboxItem(context);
             }
         }
     }
