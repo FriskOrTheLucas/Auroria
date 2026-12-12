@@ -6,6 +6,7 @@ using System.IO;
 using Newtonsoft.Json;
 using System.Diagnostics;
 using AuroriaResources;
+using System.Windows.Forms;
 
 namespace Auroria.NT
 {
@@ -37,6 +38,16 @@ namespace Auroria.NT
             {
                 WebserverProcess.Kill();
                 WebserverProcess = null;
+            }
+        }
+
+        public static void CheckWebserver()
+        {
+            if (WebserverProcess == null || WebserverProcess.HasExited)
+            {
+                MessageBox.Show("Error: The webserver process was not detected. We will attempt to restart it, but before you click OK, open task manager to make sure the webserver stays open. If it closes, please contact a developer.", "Auroria", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                StartWebserver();
+                return;
             }
         }
     }

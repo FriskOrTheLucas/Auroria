@@ -24,7 +24,7 @@ namespace AuroriaWebserver.Asset
             {
                 foreach (var Directories in Directory.GetDirectories(PathHelper.AssetPacksDir))
                 {
-                    if (!Directories.Contains("_disabled")) //this is hella jank but it works for now
+                    if (!Directories.Contains("(disabled)")) //this is hella jank but it works for now
                     {
                         foreach (var file in Directory.GetFiles(Directories))
                         {

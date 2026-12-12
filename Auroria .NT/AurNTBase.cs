@@ -50,6 +50,7 @@ namespace Auroria.NT
             hostsfile.WriteHosts();
 
             Webserver.StartWebserver();
+            Webserver.CheckWebserver();
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -150,8 +151,7 @@ namespace Auroria.NT
             if (!Directory.Exists(mapsFolder))
             {
                 MessageBox.Show("Either the Maps folder doesn't exist or Auroria cannot find it!", "Auroria .NT", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return; // PRAY That it just doesn't exist. If Auroria can't find it, something has gone horribly wrong.
-                // Thankfully thats a super low chance right?
+                return; 
             }
 
             foreach (string folder in Directory.GetDirectories(mapsFolder))
@@ -172,6 +172,7 @@ namespace Auroria.NT
             AddClient(ClientList);
             documentationbox.Text = File.ReadAllText(PathHelper.DocumentationTxt);
             OSverText.Text = $"OS: {System.Environment.OSVersion}";
+            Webserver.CheckWebserver(); // some people may find it stupid that we do this so much. If only the webserver wasnt held up by my hopes and dreams.
         }
 
         public void LoadCatalogListView(string directoryPath, ListView listview, ImageList imglist)
@@ -490,7 +491,7 @@ namespace Auroria.NT
 
         private void PlayButtonC_Click(object sender, EventArgs e)
         {
-
+            Webserver.CheckWebserver();
             if (string.IsNullOrWhiteSpace(SelectedClient))
             {
                 MessageBox.Show("Please select a client before joining.", "Auroria", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
@@ -509,6 +510,7 @@ namespace Auroria.NT
 
         private void HostButtonC_Click(object sender, EventArgs e)
         {
+            Webserver.CheckWebserver();
             bool host3d;
             // this code is buns but i have no other solution yet
 
@@ -793,6 +795,28 @@ namespace Auroria.NT
 
                 obj["New2014Screen"] = NewLoadingScreen2014.Checked;
                 File.WriteAllText(InfoFilePath, obj.ToString());
+            }
+        }
+
+        private void DisableAssetPack_Click(object sender, EventArgs e)
+        {
+            if (AssetPackBox.SelectedItem == null)
+            {
+                MessageBox.Show("Please select an asset pack to disable.", "Auroria", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+            string selectedAssetPack = AssetPackBox.SelectedItem.ToString();
+
+            if (!selectedAssetPack.Contains("(disabled)"))
+            {
+                AssetPackBox.SelectedItem = selectedAssetPack + " (disabled)";
+                Directory.Move(Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack), Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack + " (disabled)")); 
+            }
+            else
+            {
+                string selectedAssetPackWithoutDisabled = selectedAssetPack.Replace(" (disabled)", "");
+                AssetPackBox.SelectedItem = selectedAssetPackWithoutDisabled;
+                Directory.Move(Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack), Path.Combine(PathHelper.AssetPacksDir, selectedAssetPackWithoutDisabled));
             }
         }
     }

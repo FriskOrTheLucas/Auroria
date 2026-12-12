@@ -95,6 +95,8 @@
             this.SettingTab = new System.Windows.Forms.TabPage();
             this.SettingsTabs = new System.Windows.Forms.TabControl();
             this.LauncherSettings = new System.Windows.Forms.TabPage();
+            this.ClientGroupBox = new System.Windows.Forms.GroupBox();
+            this.NewLoadingScreen2014 = new System.Windows.Forms.CheckBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label2 = new System.Windows.Forms.Label();
             this.ShowWebserverBool = new System.Windows.Forms.CheckBox();
@@ -119,8 +121,6 @@
             this.MOTD = new System.Windows.Forms.Label();
             this.BackgroundBox = new System.Windows.Forms.PictureBox();
             this.StudioButton = new System.Windows.Forms.Button();
-            this.ClientGroupBox = new System.Windows.Forms.GroupBox();
-            this.NewLoadingScreen2014 = new System.Windows.Forms.CheckBox();
             this.AllTabs.SuspendLayout();
             this.PlayTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HostButtonC)).BeginInit();
@@ -141,6 +141,7 @@
             this.SettingTab.SuspendLayout();
             this.SettingsTabs.SuspendLayout();
             this.LauncherSettings.SuspendLayout();
+            this.ClientGroupBox.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.AssetSettings.SuspendLayout();
             this.AsDelGB.SuspendLayout();
@@ -148,7 +149,6 @@
             this.CatalogETCGroupbox.SuspendLayout();
             this.CrditTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.BackgroundBox)).BeginInit();
-            this.ClientGroupBox.SuspendLayout();
             this.SuspendLayout();
             // 
             // AllTabs
@@ -852,6 +852,7 @@
             this.DisableAssetPack.TabIndex = 3;
             this.DisableAssetPack.Text = "Disable";
             this.DisableAssetPack.UseVisualStyleBackColor = true;
+            this.DisableAssetPack.Click += new System.EventHandler(this.DisableAssetPack_Click);
             // 
             // PacksLabel
             // 
@@ -923,6 +924,31 @@
             this.LauncherSettings.TabIndex = 0;
             this.LauncherSettings.Text = "Launcher";
             this.LauncherSettings.UseVisualStyleBackColor = true;
+            // 
+            // ClientGroupBox
+            // 
+            this.ClientGroupBox.Controls.Add(this.NewLoadingScreen2014);
+            this.ClientGroupBox.Font = new System.Drawing.Font("Comic Sans MS", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ClientGroupBox.ForeColor = System.Drawing.SystemColors.ActiveCaption;
+            this.ClientGroupBox.Location = new System.Drawing.Point(6, 101);
+            this.ClientGroupBox.Name = "ClientGroupBox";
+            this.ClientGroupBox.Size = new System.Drawing.Size(463, 100);
+            this.ClientGroupBox.TabIndex = 2;
+            this.ClientGroupBox.TabStop = false;
+            this.ClientGroupBox.Text = "Clients";
+            // 
+            // NewLoadingScreen2014
+            // 
+            this.NewLoadingScreen2014.AutoSize = true;
+            this.NewLoadingScreen2014.Font = new System.Drawing.Font("Comic Sans MS", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.NewLoadingScreen2014.ForeColor = System.Drawing.Color.Black;
+            this.NewLoadingScreen2014.Location = new System.Drawing.Point(16, 23);
+            this.NewLoadingScreen2014.Name = "NewLoadingScreen2014";
+            this.NewLoadingScreen2014.Size = new System.Drawing.Size(235, 24);
+            this.NewLoadingScreen2014.TabIndex = 0;
+            this.NewLoadingScreen2014.Text = "New loading screen for 2014L";
+            this.NewLoadingScreen2014.UseVisualStyleBackColor = true;
+            this.NewLoadingScreen2014.CheckedChanged += new System.EventHandler(this.NewLoadingScreen2014_CheckedChanged);
             // 
             // groupBox2
             // 
@@ -1203,31 +1229,6 @@
             this.StudioButton.UseVisualStyleBackColor = false;
             this.StudioButton.Click += new System.EventHandler(this.StudioButton_Click);
             // 
-            // ClientGroupBox
-            // 
-            this.ClientGroupBox.Controls.Add(this.NewLoadingScreen2014);
-            this.ClientGroupBox.Font = new System.Drawing.Font("Comic Sans MS", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ClientGroupBox.ForeColor = System.Drawing.SystemColors.ActiveCaption;
-            this.ClientGroupBox.Location = new System.Drawing.Point(6, 101);
-            this.ClientGroupBox.Name = "ClientGroupBox";
-            this.ClientGroupBox.Size = new System.Drawing.Size(463, 100);
-            this.ClientGroupBox.TabIndex = 2;
-            this.ClientGroupBox.TabStop = false;
-            this.ClientGroupBox.Text = "Clients";
-            // 
-            // NewLoadingScreen2014
-            // 
-            this.NewLoadingScreen2014.AutoSize = true;
-            this.NewLoadingScreen2014.Font = new System.Drawing.Font("Comic Sans MS", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.NewLoadingScreen2014.ForeColor = System.Drawing.Color.Black;
-            this.NewLoadingScreen2014.Location = new System.Drawing.Point(16, 23);
-            this.NewLoadingScreen2014.Name = "NewLoadingScreen2014";
-            this.NewLoadingScreen2014.Size = new System.Drawing.Size(227, 24);
-            this.NewLoadingScreen2014.TabIndex = 0;
-            this.NewLoadingScreen2014.Text = "New loading screen for 2014";
-            this.NewLoadingScreen2014.UseVisualStyleBackColor = true;
-            this.NewLoadingScreen2014.CheckedChanged += new System.EventHandler(this.NewLoadingScreen2014_CheckedChanged);
-            // 
             // AurNTBase
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -1272,6 +1273,8 @@
             this.SettingTab.ResumeLayout(false);
             this.SettingsTabs.ResumeLayout(false);
             this.LauncherSettings.ResumeLayout(false);
+            this.ClientGroupBox.ResumeLayout(false);
+            this.ClientGroupBox.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.AssetSettings.ResumeLayout(false);
@@ -1281,8 +1284,6 @@
             this.CatalogETCGroupbox.ResumeLayout(false);
             this.CrditTab.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.BackgroundBox)).EndInit();
-            this.ClientGroupBox.ResumeLayout(false);
-            this.ClientGroupBox.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
