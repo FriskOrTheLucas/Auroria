@@ -809,14 +809,19 @@ namespace Auroria.NT
 
             if (!selectedAssetPack.Contains("(disabled)"))
             {
-                AssetPackBox.SelectedItem = selectedAssetPack + " (disabled)";
-                Directory.Move(Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack), Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack + " (disabled)")); 
+                Directory.Move(Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack), Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack + " (disabled)"));
             }
             else
             {
                 string selectedAssetPackWithoutDisabled = selectedAssetPack.Replace(" (disabled)", "");
-                AssetPackBox.SelectedItem = selectedAssetPackWithoutDisabled;
                 Directory.Move(Path.Combine(PathHelper.AssetPacksDir, selectedAssetPack), Path.Combine(PathHelper.AssetPacksDir, selectedAssetPackWithoutDisabled));
+            }
+
+            AssetPackBox.Items.Clear();
+            foreach (string folder in Directory.GetDirectories(PathHelper.AssetPacksDir))
+            {
+                string AssetPackName = Path.GetFileName(folder);
+                AssetPackBox.Items.Add(AssetPackName);
             }
         }
     }
