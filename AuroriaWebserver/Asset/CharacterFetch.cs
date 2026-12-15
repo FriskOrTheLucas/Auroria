@@ -21,7 +21,7 @@ namespace AuroriaWebserver.Asset
                 string[] array = userID.Split('_');
 
                 Console.WriteLine("Recieved and split userID");
-
+                Console.WriteLine("BodyColors = " + array[0]);
                 string finalUrl = $"http://www.roblox.com/asset/bodycolors.ashx?userid={array[0]}";
                 foreach (var Item in array)
                 {
