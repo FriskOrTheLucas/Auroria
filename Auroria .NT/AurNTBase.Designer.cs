@@ -804,9 +804,9 @@
             this.AuroriaBuildNumber.ForeColor = System.Drawing.SystemColors.ControlText;
             this.AuroriaBuildNumber.Location = new System.Drawing.Point(12, 74);
             this.AuroriaBuildNumber.Name = "AuroriaBuildNumber";
-            this.AuroriaBuildNumber.Size = new System.Drawing.Size(251, 22);
+            this.AuroriaBuildNumber.Size = new System.Drawing.Size(210, 22);
             this.AuroriaBuildNumber.TabIndex = 4;
-            this.AuroriaBuildNumber.Text = "Auroria Version: 0.2 Alpha";
+            this.AuroriaBuildNumber.Text = "Auroria Version: 0.1.5";
             // 
             // OSverText
             // 
@@ -1245,7 +1245,7 @@
             this.MaximizeBox = false;
             this.Name = "AurNTBase";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Auroria  0.2";
+            this.Text = "Auroria  0.1.5";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.Load += new System.EventHandler(this.AurNTBase_Load);
             this.AllTabs.ResumeLayout(false);

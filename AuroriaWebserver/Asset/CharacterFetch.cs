@@ -22,10 +22,10 @@ namespace AuroriaWebserver.Asset
 
                 Console.WriteLine("Recieved and split userID");
 
-                string finalUrl = $"http://www.roblox.com/asset/bodycolors.ashx?userid={PathHelper.BodyColorsNoUrl}";
+                string finalUrl = $"http://www.roblox.com/asset/bodycolors.ashx?userid={array[0]}";
                 foreach (var Item in array)
                 {
-                    if (Item == PathHelper.BodyColorsNoUrl)
+                    if (Item == array[0])
                     {
                         finalUrl += "";
                     }
