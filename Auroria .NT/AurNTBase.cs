@@ -339,9 +339,6 @@ namespace Auroria.NT
                 AssetURLBox.Text = RevertToDefault;
             }
 
-            // note for future lucas: Dummy, make sure you change the HatSlotButton, the name of the slot in the json, and the actual charfolder! 
-            // Lucas as of 10/5/2026: this code is dumb, messy, and unorganized i need to fix it in the future.
-            // maybe learn how get; set; works.
             LoadAvatarItm(HatsSlot1, "HatSlot1", "charhats");
             LoadAvatarItm(HatsSlot2, "HatSlot2", "charhats");
             LoadAvatarItm(HatsSlot3, "HatSlot3", "charhats");
@@ -511,7 +508,6 @@ namespace Auroria.NT
         private void HostButtonC_Click(object sender, EventArgs e)
         {
             Webserver.CheckWebserver();
-            bool host3d;
             // this code is buns but i have no other solution yet
 
             if (MapsTree.SelectedNode == null)
@@ -540,20 +536,22 @@ namespace Auroria.NT
 
             if (HostingTypeBox.SelectedItem.ToString() == "3D Host (default)")
             {
-                host3d = false;
-                ProcessLauncher.LaunchClient(ProcessTypes.Host, host3d);
+                ProcessLauncher.LaunchClient(ProcessTypes.Host, false);
                 return;
             }
             else if (HostingTypeBox.SelectedItem.ToString() == "No 3D")
             {
-                host3d = true;
-                ProcessLauncher.LaunchClient(ProcessTypes.Host, host3d);
+                ProcessLauncher.LaunchClient(ProcessTypes.Host, true);
                 return;
             }
             else if (HostingTypeBox.SelectedItem.ToString() == "Player Host")
             {
-                host3d = false;
-                ProcessLauncher.LaunchClient(ProcessTypes.PlayerHost, host3d);
+                ProcessLauncher.LaunchClient(ProcessTypes.PlayerHost, true);
+                return;
+            }
+            else if (HostingTypeBox.SelectedItem.ToString() == "RCC Service")
+            {
+                ProcessLauncher.LaunchClient(ProcessTypes.RCCService, true);
                 return;
             }
         }
@@ -622,6 +620,12 @@ namespace Auroria.NT
             if (ClientSettings.Ability.PlayerHosting == true)
             {
                 HostingTypeBox.Items.Add("Player Host");
+                HostingTypeBox.SelectedIndex = 0;
+            }
+
+            if (ClientSettings.Ability.RCCHosting == true)
+            {
+                HostingTypeBox.Items.Add("RCC Service");
                 HostingTypeBox.SelectedIndex = 0;
             }
 

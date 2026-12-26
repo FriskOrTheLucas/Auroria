@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.IO;
-using Auroria.NT.Resources;
+﻿using Auroria.NT.Resources;
 using AuroriaResources;
-using System.Windows.Forms;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Runtime.Remoting.Contexts;
+using System.Text;
+using System.Windows.Forms;
+using System.Threading;
 
 namespace Auroria.NT.ClientStuff
 {
@@ -116,13 +120,65 @@ namespace Auroria.NT.ClientStuff
 
                 string text1 = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client);
                 string text2 = Path.Combine(text1, ClientSettings.RCCHost.Directory);
+                string rccpath = Path.Combine(text2, ClientSettings.RCCHost.Client);
 
-                string scriptpath = Path.Combine(text2, "Scripts");
+                string scriptpath = Path.Combine(text1, "Scripts");
                 string TextPath = Path.Combine(scriptpath, ClientSettings.RCCHost.TextFile);
 
                 string Contents = File.ReadAllText(TextPath);
                 Contents.Replace("{guid}", Job);
                 Contents.Replace("{port}", serverport);
+
+                int port = Enumerable.Range(65535, 6000).First(p => !IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(g => g.Port == p)); // took me forever to figure ts out
+                if (port == int.Parse(serverport))
+                {
+                    MessageBox.Show($"Failed to launch RCC service because the port is the same as the server port");
+                }
+
+                try
+                {
+                    Process LaunchedProcess = new Process();
+                    LaunchedProcess.StartInfo.FileName = rccpath;
+                    LaunchedProcess.StartInfo.WorkingDirectory = text2;
+                    LaunchedProcess.StartInfo.Arguments = string.Format(ClientSettings.RCCHost.Arguments, port);
+                    LaunchedProcess.Start();
+
+                    if (ClientSettings.RCCHost.SOAP == true)
+                    {
+                        Thread.Sleep(350); // give it sum time yo rcc is slow
+                        if (LaunchedProcess != null)
+                        {
+                            
+                            HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:" + port);
+
+                            request.Method = "POST";
+                            request.ContentType = "text/plain; charset=us-ascii";
+                            request.Headers.Add("SOAPAction", "http://roblox.com/OpenJob");
+
+                            byte[] data = Encoding.ASCII.GetBytes(Contents);
+                            request.ContentLength = data.Length;
+
+                            using (Stream stream = request.GetRequestStream())
+                            {
+                                stream.Write(data, 0, data.Length);
+                            }
+
+                            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+                            {
+                                //Figure this out later
+                            }
+                        }
+                    }
+                    else
+                    {
+                        // also figure this out later
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to launch client, error: {ex}");
+                }
+
             }
 
             if (LaunchType == ProcessTypes.PlayerHost)

@@ -120,7 +120,7 @@ namespace AuroriaResources
             public static string Client => GetNestedInfo("RCCHost", "Name");
             public static string Arguments => GetNestedInfo("RCCHost", "Arguments");
             public static bool SOAP => GetNestedBool("RCCHost", "SOAP");
-            public static string TextFile => GetNestedInfo("RCCHost", "Arguments");
+            public static string TextFile => GetNestedInfo("RCCHost", "TextFile");
         }
 
         public class Studio
@@ -135,6 +135,7 @@ namespace AuroriaResources
             public static bool WillDieOnRedirect => GetClientAbility("WillDieOnRedirect");
             public static bool threedHosting => GetClientAbility("3DNo3D");
             public static bool PlayerHosting => GetClientAbility("PlayerHost");
+            public static bool RCCHosting => GetClientAbility("RCCHost");
             public static bool SupportsLoadingScreen => GetClientAbility("NewLoadingScreen");
         }
 
