@@ -114,6 +114,15 @@ namespace AuroriaResources
             public static string Arguments => GetNestedInfo("Host2", "Arguments");
         }
 
+        public class RCCHost
+        {
+            public static string Directory => GetNestedInfo("RCCHost", "Directory");
+            public static string Client => GetNestedInfo("RCCHost", "Name");
+            public static string Arguments => GetNestedInfo("RCCHost", "Arguments");
+            public static bool SOAP => GetNestedBool("RCCHost", "SOAP");
+            public static string TextFile => GetNestedInfo("RCCHost", "Arguments");
+        }
+
         public class Studio
         {
             public static string Directory => GetNestedInfo("Studio", "Directory");

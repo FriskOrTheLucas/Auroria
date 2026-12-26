@@ -105,6 +105,26 @@ namespace Auroria.NT.ClientStuff
                 }
             }
 
+            if (LaunchType == ProcessTypes.RCCService)
+            {
+                string Job = Guid.NewGuid().ToString();
+                if (string.IsNullOrEmpty(ClientSettings.RCCHost.Client))
+                {
+                    MessageBox.Show("The selected client does not have a RCCService.");
+                    return;
+                }
+
+                string text1 = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client);
+                string text2 = Path.Combine(text1, ClientSettings.RCCHost.Directory);
+
+                string scriptpath = Path.Combine(text2, "Scripts");
+                string TextPath = Path.Combine(scriptpath, ClientSettings.RCCHost.TextFile);
+
+                string Contents = File.ReadAllText(TextPath);
+                Contents.Replace("{guid}", Job);
+                Contents.Replace("{port}", serverport);
+            }
+
             if (LaunchType == ProcessTypes.PlayerHost)
             {
                 if (string.IsNullOrEmpty(ClientSettings.Host2.Client))
