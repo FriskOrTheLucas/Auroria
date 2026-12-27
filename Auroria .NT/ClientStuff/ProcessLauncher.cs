@@ -145,10 +145,9 @@ namespace Auroria.NT.ClientStuff
 
                     if (ClientSettings.RCCHost.SOAP == true)
                     {
-                        Thread.Sleep(350); // give it sum time yo rcc is slow
                         if (LaunchedProcess != null)
                         {
-                            
+                            Thread.Sleep(5000); // give it sum time yo rcc is slow
                             HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:" + port);
 
                             request.Method = "POST";

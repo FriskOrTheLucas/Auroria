@@ -2,6 +2,7 @@
 using AuroriaWebserver.Game;
 using AuroriaWebserver.IDE;
 using AuroriaWebserver.staticHTML;
+using AuroriaWebserver.Get;
 using System;
 using System.Net;
 using System.Text;
@@ -63,6 +64,18 @@ namespace AuroriaWebserver
             {
                 Console.WriteLine("Logo request Sent");
                 StaticAssetsHandler.HandleStatic(context);
+            }
+
+            if (AbsolutePath.Equals("/getallowedsecurityversions/"))
+            {
+                Console.WriteLine("SecurityVersions request sent.");
+                GetAllowed.SecurityVersions(context);
+            }
+
+            if (AbsolutePath.Equals("/getallowedmd5hashes/"))
+            {
+                Console.WriteLine("MD5Hashes request sent.");
+                GetAllowed.MD5Hashes(context);
             }
 
             if (AbsolutePath.Equals("/game/gameserver.ashx"))

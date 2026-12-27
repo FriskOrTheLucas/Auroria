@@ -22,8 +22,8 @@ namespace AuroriaWebserver.Game
                 string playerid = request.QueryString["userID"] ?? "1";
 
                 Console.WriteLine("Join URL was called!");
-                Console.WriteLine("Getting Client Script: " + ClientSettings.JoinScript);
-                string ReadWriteJoinscript = File.ReadAllText(ClientSettings.JoinScript);
+                Console.WriteLine("Getting Client Script: " + ReturnJoinStudioScript("join"));
+                string ReadWriteJoinscript = File.ReadAllText(ReturnJoinStudioScript("join"));
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{userid}", playerid);
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{username}", playername);
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{charapp}", PathHelper.GenerateCharacterAppearance);
@@ -104,6 +104,28 @@ namespace AuroriaWebserver.Game
             }
         }
 
+        public static string ReturnJoinStudioScript(string Script) // terrible thing method but it works for now
+        {
+            if (Script == "join")
+            {
+                if (File.Exists(ClientSettings.JoinScript))
+                    return ClientSettings.JoinScript;
+                else
+                    return ClientSettings.JoinScriptAlt;
+            }
+            if (Script == "studio")
+            {
+                if (File.Exists(ClientSettings.StudioScript))
+                    return ClientSettings.StudioScript;
+                else
+                    return ClientSettings.StudioScriptAlt;
+            }
+            else
+            {
+                return "Script not supported.";
+            }
+        }
+
         public static void HandleStudio(HttpListenerContext context)
         {
             try
@@ -112,8 +134,8 @@ namespace AuroriaWebserver.Game
                 HttpListenerResponse response = context.Response;
 
                 Console.WriteLine("Studio.ashx URL was called!");
-                Console.WriteLine("Getting Client Script: " + ClientSettings.StudioScript);
-                string ReadStudio = File.ReadAllText(ClientSettings.StudioScript);
+                Console.WriteLine("Getting Client Script: " + ReturnJoinStudioScript("studio"));
+                string ReadStudio = File.ReadAllText(ReturnJoinStudioScript("studio"));
                 string script = ScriptSign.SignScript(ReadStudio, "");
 
                 byte[] buffer = Encoding.UTF8.GetBytes(script);
