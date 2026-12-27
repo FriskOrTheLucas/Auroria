@@ -126,8 +126,8 @@ namespace Auroria.NT.ClientStuff
                 string TextPath = Path.Combine(scriptpath, ClientSettings.RCCHost.TextFile);
 
                 string Contents = File.ReadAllText(TextPath);
-                Contents.Replace("{guid}", Job);
-                Contents.Replace("{port}", serverport);
+                Contents = Contents.Replace("{guid}", Job);
+                Contents = Contents.Replace("{port}", serverport);
 
                 int port = Enumerable.Range(65535, 6000).First(p => !IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(g => g.Port == p)); // took me forever to figure ts out
                 if (port == int.Parse(serverport))
@@ -147,7 +147,12 @@ namespace Auroria.NT.ClientStuff
                     {
                         if (LaunchedProcess != null)
                         {
-                            Thread.Sleep(5000); // give it sum time yo rcc is slow
+                            // TOOK ME 427845285462854262 YEARS TO FIGURE OUT.
+                            // Basically what it does is if the port isnt being used then it does nothing
+                            while (!IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(g => g.Port == port)) { }
+                            // but then when the port is actually being used it continues
+                            // this stops the stupid error i was having
+                            Thread.Sleep(350); 
                             HttpWebRequest request = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:" + port);
 
                             request.Method = "POST";
