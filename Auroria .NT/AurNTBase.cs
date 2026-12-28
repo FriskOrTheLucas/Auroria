@@ -311,7 +311,7 @@ namespace Auroria.NT
                     { "PlayerName", "Username" },
                     { "UserID", "123456789" },
                     { "Membership", "None" },
-                    { "AssetURL", "http://proxy.95.fyi/assetrequest.php?" },
+                    { "AssetURL", "https://assetdelivery.roblox.com/v1/asset/?" },
                     { "ServerIP", "" },
                     { "Client", "" },
                     { "CurrentMap", "" },
@@ -353,7 +353,7 @@ namespace Auroria.NT
 
             if (AssetURLBox.Text == "")
             {
-                string RevertToDefault = "http://proxy.95.fyi/assetrequest.php?";
+                string RevertToDefault = "https://assetdelivery.roblox.com/v1/asset/?";
                 AssetURLBox.Text = RevertToDefault;
             }
 
@@ -428,7 +428,7 @@ namespace Auroria.NT
                     { "PlayerName", "Username" },
                     { "UserID", "123456789" },
                     { "Membership", "None" },
-                    { "AssetURL", "http://proxy.95.fyi/assetrequest.php?" },
+                    { "AssetURL", "https://assetdelivery.roblox.com/v1/asset/?" },
                     { "ServerIP", "" },
                     { "Client", "" },
                     { "CurrentMap", "" },
@@ -746,7 +746,7 @@ namespace Auroria.NT
 
         private void AstURLRevert_Click(object sender, EventArgs e)
         {
-            AssetURLBox.Text = "http://proxy.95.fyi/assetrequest.php?";
+            AssetURLBox.Text = "https://assetdelivery.roblox.com/v1/asset/?";
         }
 
         private void ShowWebserv_CheckedChanged(object sender, EventArgs e)

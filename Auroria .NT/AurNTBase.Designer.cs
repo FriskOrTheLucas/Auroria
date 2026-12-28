@@ -1092,7 +1092,7 @@
             this.AssetURLBox.Name = "AssetURLBox";
             this.AssetURLBox.Size = new System.Drawing.Size(305, 26);
             this.AssetURLBox.TabIndex = 1;
-            this.AssetURLBox.Text = "http://proxy.95.fyi/assetrequest.php?";
+            this.AssetURLBox.Text = "https://assetdelivery.roblox.com/v1/asset/?";
             // 
             // CookieBox
             // 
