@@ -21,6 +21,15 @@ namespace AuroriaWebserver
 
             Console.WriteLine("Server started. Listening on Auroria Webserver Domain");
 
+            var os = Environment.OSVersion;
+            bool isXp = (os.Platform == PlatformID.Win32NT) && (os.Version.Major == 5) && (os.Version.Minor == 1);
+
+            if (isXp != true)
+            {
+                Console.WriteLine("OS is NOT Windows XP");
+                ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+            }
+
             while (true)
             {
                 try

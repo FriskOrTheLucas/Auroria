@@ -4,7 +4,6 @@ using System;
 using System.IO;
 using System.Net;
 using System.Text;
-using System.Net.Http;
 
 namespace AuroriaWebserver.Asset
 {
@@ -201,25 +200,24 @@ namespace AuroriaWebserver.Asset
                     string url = PlayerSettings.AssetURL + "id=" + id;
                     Console.WriteLine("Requesting asset from: " + url);
 
-                    CookieContainer Cookie = new CookieContainer();
-                    var Request = new HttpClient(new HttpClientHandler
-                    {
-                        AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
-                        CookieContainer = Cookie,
-                        AllowAutoRedirect = true
-                    });
-                    Cookie.Add(new Cookie(".ROBLOSECURITY", cookiecheck, "/", ".roblox.com"));
-                    HttpResponseMessage Response = Request.GetAsync(url).Result;
-                    response.StatusCode = 200;
-                    response.ContentType = "application/octet-stream";
-                    byte[] buffer = Response.Content.ReadAsByteArrayAsync().Result;
-                    response.ContentLength64 = buffer.Length;
-                    response.OutputStream.Write(buffer, 0, buffer.Length);
+                    HttpWebRequest assetReq = (HttpWebRequest)WebRequest.Create(url);
+                    var cookie = new Cookie(".ROBLOSECURITY", cookiecheck, "/", ".roblox.com");
+                    assetReq.AllowAutoRedirect = true;
+                    assetReq.Method = "GET";
+                    assetReq.UserAgent = "Roblox/WinInet";
+                    assetReq.Headers.Add("Cookie", cookie.ToString());
+                    Console.WriteLine("Requested URL with Cookie.");
+                    HttpWebResponse assetResponse = (HttpWebResponse)assetReq.GetResponse();
+                    Console.WriteLine("Received response from asset request.");
+                    Stream ResponseStream = assetResponse.GetResponseStream();
+                    ResponseStream.CopyTo(response.OutputStream);
                     response.OutputStream.Close();
+                    Console.WriteLine("Asset delivery Finished!");
+                    ResponseStream.Close();
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("Error occurred while handling asset delivery: " + ex.Message); 
+                    Console.WriteLine("Error occurred while handling asset delivery: " + ex.ToString());
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError; 
 
                     string jsonResponse = "{\"message\": \"An error has occurred and Auroria cannot deliver the asset. We are sorry.\"}"; 
