@@ -1,15 +1,16 @@
-﻿using Auroria.NT.Resources;
+﻿using Auroria.NT.ClientStuff;
+using Auroria.NT.Resources;
+using AuroriaResources;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
-using System.Windows.Forms;
-using AuroriaResources;
-using Auroria.NT.ClientStuff;
-using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
 
 namespace Auroria.NT
 {
@@ -51,6 +52,8 @@ namespace Auroria.NT
 
             Webserver.StartWebserver();
             Webserver.CheckWebserver();
+
+            AddMemberships();
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -68,7 +71,13 @@ namespace Auroria.NT
             }
         }
 
-
+        private void AddMemberships()
+        {
+            foreach (var membership in Enum.GetValues(typeof(Memberships)))
+            {
+                MemberShipsBox.Items.Add(membership);
+            }
+        }
         private void AddFolder(TreeNode parentNode, string folderPath) // Populates the Map Tree view.
         {
             foreach (string folder in Directory.GetDirectories(folderPath))
@@ -167,6 +176,14 @@ namespace Auroria.NT
                 string AssetPackName = Path.GetFileName(folder);
 
                 AssetPackBox.Items.Add(AssetPackName);
+            }
+
+            foreach (var item in MemberShipsBox.Items)
+            {
+                if (item.ToString() == PlayerSettings.MemberShip)
+                {
+                    MemberShipsBox.SelectedItem = item;
+                }
             }
 
             AddClient(ClientList);
@@ -293,6 +310,7 @@ namespace Auroria.NT
                     { "CacheAssets", "false" },
                     { "PlayerName", "Username" },
                     { "UserID", "123456789" },
+                    { "Membership", "None" },
                     { "AssetURL", "http://proxy.95.fyi/assetrequest.php?" },
                     { "ServerIP", "" },
                     { "Client", "" },
@@ -409,6 +427,7 @@ namespace Auroria.NT
                     { "CacheAssets", "false" },
                     { "PlayerName", "Username" },
                     { "UserID", "123456789" },
+                    { "Membership", "None" },
                     { "AssetURL", "http://proxy.95.fyi/assetrequest.php?" },
                     { "ServerIP", "" },
                     { "Client", "" },
@@ -827,6 +846,15 @@ namespace Auroria.NT
                 string AssetPackName = Path.GetFileName(folder);
                 AssetPackBox.Items.Add(AssetPackName);
             }
+        }
+
+        private void MemberShipsBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string json = File.ReadAllText(InfoFilePath);
+            JObject obj = JObject.Parse(json);
+
+            obj["Membership"] = MemberShipsBox.SelectedItem.ToString();
+            File.WriteAllText(InfoFilePath, obj.ToString());
         }
     }
 }

@@ -121,6 +121,7 @@
             this.MOTD = new System.Windows.Forms.Label();
             this.BackgroundBox = new System.Windows.Forms.PictureBox();
             this.StudioButton = new System.Windows.Forms.Button();
+            this.MemberShipsBox = new System.Windows.Forms.ComboBox();
             this.AllTabs.SuspendLayout();
             this.PlayTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HostButtonC)).BeginInit();
@@ -1229,11 +1230,22 @@
             this.StudioButton.UseVisualStyleBackColor = false;
             this.StudioButton.Click += new System.EventHandler(this.StudioButton_Click);
             // 
+            // MemberShipsBox
+            // 
+            this.MemberShipsBox.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MemberShipsBox.FormattingEnabled = true;
+            this.MemberShipsBox.Location = new System.Drawing.Point(22, 162);
+            this.MemberShipsBox.Name = "MemberShipsBox";
+            this.MemberShipsBox.Size = new System.Drawing.Size(202, 22);
+            this.MemberShipsBox.TabIndex = 19;
+            this.MemberShipsBox.SelectedIndexChanged += new System.EventHandler(this.MemberShipsBox_SelectedIndexChanged);
+            // 
             // AurNTBase
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(762, 626);
+            this.Controls.Add(this.MemberShipsBox);
             this.Controls.Add(this.StudioButton);
             this.Controls.Add(this.MOTD);
             this.Controls.Add(this.BackgroundBox);
@@ -1382,6 +1394,7 @@
         private System.Windows.Forms.Label OSverText;
         private System.Windows.Forms.GroupBox ClientGroupBox;
         private System.Windows.Forms.CheckBox NewLoadingScreen2014;
+        private System.Windows.Forms.ComboBox MemberShipsBox;
     }
 }
 

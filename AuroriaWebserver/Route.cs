@@ -203,10 +203,38 @@ namespace AuroriaWebserver
                 context.Response.OutputStream.Close();
             }
 
+            if (AbsolutePath.Equals("/game/luawebservice/handlesocialrequest.ashx"))
+            {
+                Console.WriteLine("Handle Social Request recieved");
+                context.Response.StatusCode = 200;
+                context.Response.ContentLength64 = 0;
+                context.Response.OutputStream.Close();
+                // note that this is temporary.
+            }
+
+            if (AbsolutePath.Equals("/v1.1/counters/increment/"))
+            {
+                Console.WriteLine("increment request");
+                context.Response.StatusCode = 200;
+                context.Response.ContentLength64 = 0;
+                context.Response.OutputStream.Close();
+            }
+
             if (AbsolutePath.Equals("/game/validate-machine"))
             {
                 string jsonResponse = "{\"success\":true}";
                 Console.WriteLine("Validate Machine Request");
+                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                context.Response.ContentType = "application/json";
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/game/report-stats"))
+            {
+                string jsonResponse = "{\"success\":true}";
+                Console.WriteLine("Report Stats request");
                 byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
                 context.Response.ContentType = "application/json";
                 context.Response.ContentLength64 = buffer.Length;

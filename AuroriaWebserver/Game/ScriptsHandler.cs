@@ -30,6 +30,7 @@ namespace AuroriaWebserver.Game
                 Console.WriteLine("Recevied Charapp URL: " + PathHelper.GenerateCharacterAppearance);
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{ip}", ip);
                 ReadWriteJoinscript = ReadWriteJoinscript.Replace("{port}", port);
+                ReadWriteJoinscript = ReadWriteJoinscript.Replace("{MemberShip}", PlayerSettings.MemberShip);
                 if (PlayerSettings.New2014Screen == true)
                 {
                     ReadWriteJoinscript = ReadWriteJoinscript.Replace("{NewLoadingScreen}", "True");
