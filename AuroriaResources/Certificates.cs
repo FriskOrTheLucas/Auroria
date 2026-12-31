@@ -1,6 +1,4 @@
-﻿using Org.BouncyCastle.Asn1.IsisMtt.Ocsp;
-using Org.BouncyCastle.Asn1.Pkcs;
-using Org.BouncyCastle.Asn1.X509;
+﻿using Org.BouncyCastle.Asn1.X509;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Operators;
 using Org.BouncyCastle.Crypto.Parameters;
@@ -10,13 +8,11 @@ using Org.BouncyCastle.Pkcs;
 using Org.BouncyCastle.Security;
 using Org.BouncyCastle.X509;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using System.Text;
 using System.Windows.Forms;
 
 namespace AuroriaResources
@@ -42,6 +38,7 @@ namespace AuroriaResources
         {
             string cPath = Path.Combine(PathHelper.CertificatesPath, $"AuroriaMainCertificate.pfx");
             X509Store store = new X509Store(StoreName.My, StoreLocation.LocalMachine);
+            X509Store rootstore = new X509Store(StoreName.Root, StoreLocation.LocalMachine);
 
             if (File.Exists(cPath))
             {
@@ -52,6 +49,7 @@ namespace AuroriaResources
                 try
                 {
                     store.Open(OpenFlags.ReadWrite);
+                    rootstore.Open(OpenFlags.ReadWrite);
                     X509Name valuethingy = new X509Name("CN=roblox.com");
                     X509V3CertificateGenerator Cert = new X509V3CertificateGenerator();
                     var SerialNumber = BigInteger.ProbablePrime(120, new SecureRandom());
@@ -66,7 +64,7 @@ namespace AuroriaResources
                     GeneralName[] names = domains.Select(domain => new GeneralName(GeneralName.DnsName, domain)).ToArray();
 
                     Cert.AddExtension(X509Extensions.SubjectAlternativeName, false, new GeneralNames(names));
-                    Cert.AddExtension(X509Extensions.ExtendedKeyUsage, critical: false, new ExtendedKeyUsage(KeyPurposeID.IdKPClientAuth, KeyPurposeID.IdKPServerAuth));
+                    Cert.AddExtension(X509Extensions.ExtendedKeyUsage, false, new ExtendedKeyUsage(KeyPurposeID.IdKPClientAuth, KeyPurposeID.IdKPServerAuth));
                     Org.BouncyCastle.X509.X509Certificate ActualCert = Cert.Generate(new Asn1SignatureFactory("SHA256WithRSA", pair.Private, new SecureRandom()));
 
                     X509Certificate2 certsquared = (new X509Certificate2(DotNetUtilities.ToX509Certificate(ActualCert))
@@ -84,6 +82,8 @@ namespace AuroriaResources
                     certsquared.PrivateKey = rsa;
 
                     store.Add(certsquared);
+                    // me when internet explorer.
+                    rootstore.Add(certsquared);
 
                     Pkcs12Store pk = new Pkcs12StoreBuilder().Build();
                     string subject = ActualCert.SubjectDN.ToString();
