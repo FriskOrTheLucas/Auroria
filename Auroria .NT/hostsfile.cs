@@ -19,9 +19,11 @@ namespace Auroria.NT
                 "127.0.0.1\twww.roblox.com",
                 "127.0.0.1\tapi.roblox.com",
                 "127.0.0.1\tclientsettings.api.roblox.com",
+                "127.0.0.1\tversioncompatibility.api.roblox.com",
+                "127.0.0.1\twiki.roblox.com",
+                "127.0.0.1\tdata.roblox.com",
                 "127.0.0.1\trbxdbg.com",
                 "127.0.0.1\twww.rbxdbg.com",
-                "127.0.0.1\tversioncompatibility.api.roblox.com",
             };
 
             try

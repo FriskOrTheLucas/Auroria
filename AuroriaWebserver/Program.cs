@@ -11,11 +11,22 @@ namespace AuroriaWebserver
 
             Server.Prefixes.Add("http://roblox.com/");
             Server.Prefixes.Add("http://www.roblox.com/");
-            Server.Prefixes.Add("http://rbxdbg.com/");
-            Server.Prefixes.Add("http://www.rbxdbg.com/");
             Server.Prefixes.Add("http://api.roblox.com/");
             Server.Prefixes.Add("http://versioncompatibility.api.roblox.com/");
             Server.Prefixes.Add("http://clientsettings.api.roblox.com/");
+            Server.Prefixes.Add("http://wiki.roblox.com/");
+            Server.Prefixes.Add("http://data.roblox.com/");
+            Server.Prefixes.Add("http://rbxdbg.com/");
+            Server.Prefixes.Add("http://www.rbxdbg.com/");
+            Server.Prefixes.Add("https://roblox.com/");
+            Server.Prefixes.Add("https://www.roblox.com/");
+            Server.Prefixes.Add("https://api.roblox.com/");
+            Server.Prefixes.Add("https://versioncompatibility.api.roblox.com/");
+            Server.Prefixes.Add("https://clientsettings.api.roblox.com/");
+            Server.Prefixes.Add("https://wiki.roblox.com/");
+            Server.Prefixes.Add("https://data.roblox.com/");
+            Server.Prefixes.Add("https://rbxdbg.com/");
+            Server.Prefixes.Add("https://www.rbxdbg.com/");
 
             Server.Start();
 

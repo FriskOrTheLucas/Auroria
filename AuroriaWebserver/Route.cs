@@ -163,6 +163,22 @@ namespace AuroriaWebserver
                 context.Response.OutputStream.Close();
             }
 
+            if (AbsolutePath.Equals("/users/get-studio-experiment-enrollments"))
+            {
+                Console.WriteLine("Returning OK");
+                context.Response.StatusCode = 200;
+                context.Response.ContentLength64 = 0;
+                context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/users/get-experiment-enrollments"))
+            {
+                Console.WriteLine("Returning OK");
+                context.Response.StatusCode = 200;
+                context.Response.ContentLength64 = 0;
+                context.Response.OutputStream.Close();
+            }
+
             if (AbsolutePath.Equals("/game/getcurrentuser.ashx"))
             {
                 Console.WriteLine("Get Current User Request");

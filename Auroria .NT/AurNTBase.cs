@@ -46,6 +46,7 @@ namespace Auroria.NT
                 return;
             }
 
+            Certificates.GenerateCertificates();
             hostsfile.RemoveHosts();
             hostsfile.RemoveDebugHosts();
             hostsfile.WriteHosts();

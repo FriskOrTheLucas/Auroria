@@ -18,7 +18,7 @@ namespace AuroriaWebserver.Asset
             HttpListenerRequest request = context.Request;
 
             string id = request.QueryString["id"] ?? "1818";
-            string version = request.QueryString["version"] ?? "1";
+            string version = request.QueryString["version"];
 
             if (Directory.Exists(PathHelper.AssetPacksDir))
             {
@@ -198,6 +198,10 @@ namespace AuroriaWebserver.Asset
                 try
                 {
                     string url = PlayerSettings.AssetURL + "id=" + id;
+                    if (!string.IsNullOrEmpty(version))
+                    {
+                        url += "&version=" + version;
+                    }
                     Console.WriteLine("Requesting asset from: " + url);
 
                     HttpWebRequest assetReq = (HttpWebRequest)WebRequest.Create(url);

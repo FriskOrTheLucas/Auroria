@@ -12,6 +12,8 @@ namespace AuroriaResources
     {
         public static string PlayerInfoPath = "PlayerSettings.json";
         public static string PrivateKey = @"Data\PrivateKey.pem";
+        public static string CertificatesPath = @"Certificates";
+        public static string PrivateCertPem = Path.Combine(CertificatesPath, "rsa_private_key.pem");
         public static string DocumentationTxt = @"Data\documentationinfo.txt";
         public static string CoreScriptPath => ClientSettings.CoreScriptDirectory;
         public static string LocalGameAssetHelper = @"Data\isset\Game";
