@@ -121,6 +121,7 @@ namespace Auroria.NT.ClientStuff
                 string text1 = Path.Combine(Directory.GetCurrentDirectory(), "Clients", ClientSettings.Client);
                 string text2 = Path.Combine(text1, ClientSettings.RCCHost.Directory);
                 string rccpath = Path.Combine(text2, ClientSettings.RCCHost.Client);
+                string gameservertxtpath = Path.Combine(rccpath, "gameserver.txt");
 
                 string scriptpath = Path.Combine(text1, "Scripts");
                 string TextPath = Path.Combine(scriptpath, ClientSettings.RCCHost.TextFile);
@@ -175,12 +176,12 @@ namespace Auroria.NT.ClientStuff
                     }
                     else
                     {
-                        // also figure this out later
+                        File.WriteAllText(gameservertxtpath, Contents);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to launch client, error: {ex}");
+                    MessageBox.Show($"Failed to launch rcc service, error: {ex}");
                 }
 
             }
