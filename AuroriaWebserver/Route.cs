@@ -123,6 +123,17 @@ namespace AuroriaWebserver
                 response.OutputStream.Close();
             }
 
+            if (AbsolutePath.Equals("/latency-measurements/get-servers-to-ping"))
+            {
+                Console.WriteLine("Get Servers to Ping request recieved.");
+                HttpListenerResponse response = context.Response;
+                string responseString = "";
+                byte[] buffer = Encoding.UTF8.GetBytes(responseString);
+                response.ContentLength64 = buffer.Length;
+                response.OutputStream.Write(buffer, 0, buffer.Length);
+                response.OutputStream.Close();
+            }
+
             if (AbsolutePath.Equals("/asset/") || AbsolutePath.Equals("/asset"))
             {
                 AssetDelivery.HandleDelivery(context);
@@ -228,7 +239,7 @@ namespace AuroriaWebserver
                 // note that this is temporary.
             }
 
-            if (AbsolutePath.Equals("/v1.1/counters/increment/"))
+            if (AbsolutePath.Equals("/v1.1/counters/increment/") ||AbsolutePath.Equals("/v1.1/multiincrement/"))
             {
                 Console.WriteLine("increment request");
                 context.Response.StatusCode = 200;
@@ -240,6 +251,40 @@ namespace AuroriaWebserver
             {
                 string jsonResponse = "{\"gameAvatarType\":\"MorphR6\"}";
                 Console.WriteLine("game start info request");
+                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                context.Response.ContentType = "application/json";
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/universes/validate-place-join"))
+            {
+                string jsonResponse = "{\"true\"}";
+                Console.WriteLine("validate place join request");
+                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                context.Response.ContentType = "application/json";
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/user/multi-following-exists"))
+            {
+                string jsonResponse = "{\"followings\":}";
+                Console.WriteLine("multi following request");
+                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                context.Response.ContentType = "application/json";
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
+                context.Response.OutputStream.Close();
+            }
+
+            if (AbsolutePath.Equals("/marketplace/productinfo") || AbsolutePath.Equals("userblock/getblockedusers"))
+            {
+                // i give up
+                string jsonResponse = "{\"no\"}";
+                Console.WriteLine("Marketplace Product Info Request");
                 byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
                 context.Response.ContentType = "application/json";
                 context.Response.ContentLength64 = buffer.Length;

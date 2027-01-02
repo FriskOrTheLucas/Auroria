@@ -130,7 +130,7 @@ namespace Auroria.NT.ClientStuff
                 Contents = Contents.Replace("{guid}", Job);
                 Contents = Contents.Replace("{port}", serverport);
 
-                int port = Enumerable.Range(60000, 6000).First(p => !IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(g => g.Port == p)); // took me forever to figure ts out
+                int port = Enumerable.Range(65535, 6000).First(p => !IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(g => g.Port == p)); // took me forever to figure ts out
                 if (port == int.Parse(serverport))
                 {
                     MessageBox.Show($"Failed to launch RCC service because the port is the same as the server port");
@@ -170,7 +170,11 @@ namespace Auroria.NT.ClientStuff
 
                             using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
                             {
-                                //Figure this out later
+                                if (response.StatusCode != HttpStatusCode.OK)
+                                {
+                                    MessageBox.Show($"Failed to launch send soap request because the status code is {response.StatusCode} instead of OK: {response.StatusDescription}");
+                                    return;
+                                }
                             }
                         }
                     }

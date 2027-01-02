@@ -139,6 +139,8 @@ namespace AuroriaResources
             public static bool PlayerHosting => GetClientAbility("PlayerHost");
             public static bool RCCHosting => GetClientAbility("RCCHost");
             public static bool SupportsLoadingScreen => GetClientAbility("NewLoadingScreen");
+            public static bool CharV2 => GetClientAbility("AssetCharFetch");
+            public static bool ApiChar => GetClientAbility("ApiCharFetch");
         }
 
         public static SignatureType ClientSignature()

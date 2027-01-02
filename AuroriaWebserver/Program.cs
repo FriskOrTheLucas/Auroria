@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net;
+using AuroriaResources;
 
 namespace AuroriaWebserver
 {
@@ -9,28 +10,14 @@ namespace AuroriaWebserver
         {
             HttpListener Server = new HttpListener();
 
-            Server.Prefixes.Add("http://roblox.com/");
-            Server.Prefixes.Add("http://www.roblox.com/");
-            Server.Prefixes.Add("http://api.roblox.com/");
-            Server.Prefixes.Add("http://versioncompatibility.api.roblox.com/");
-            Server.Prefixes.Add("http://clientsettings.api.roblox.com/");
-            Server.Prefixes.Add("http://wiki.roblox.com/");
-            Server.Prefixes.Add("http://data.roblox.com/");
-            Server.Prefixes.Add("http://rbxdbg.com/");
-            Server.Prefixes.Add("http://www.rbxdbg.com/");
-            Server.Prefixes.Add("https://roblox.com/");
-            Server.Prefixes.Add("https://www.roblox.com/");
-            Server.Prefixes.Add("https://api.roblox.com/");
-            Server.Prefixes.Add("https://versioncompatibility.api.roblox.com/");
-            Server.Prefixes.Add("https://clientsettings.api.roblox.com/");
-            Server.Prefixes.Add("https://wiki.roblox.com/");
-            Server.Prefixes.Add("https://data.roblox.com/");
-            Server.Prefixes.Add("https://rbxdbg.com/");
-            Server.Prefixes.Add("https://www.rbxdbg.com/");
+            AddDomains(Server, "http");
+            Console.WriteLine("Successfully added HTTP Domains to the server");
+            AddDomains(Server, "https");
+            Console.WriteLine("Successfully added HTTPS Domains to the server");
 
             Server.Start();
 
-            Console.WriteLine("Server started. Listening on Auroria Webserver Domain");
+            Console.WriteLine("Server started. Listening on Auroria Webserver Domains");
 
             var os = Environment.OSVersion;
             bool isXp = (os.Platform == PlatformID.Win32NT) && (os.Version.Major == 5) && (os.Version.Minor == 1);
@@ -52,6 +39,14 @@ namespace AuroriaWebserver
                 {
                     Console.WriteLine($"Exception: {ex.Message} (If you closed out of the roblox window too quickly this can happen. If not, please report this issue.)");
                 }
+            }
+        }
+
+        static void AddDomains(HttpListener Server, string Protocol)
+        {
+            foreach(string Domain in Certificates.domains)
+            {
+                Server.Prefixes.Add($"{Protocol}://{Domain}/");
             }
         }
     }

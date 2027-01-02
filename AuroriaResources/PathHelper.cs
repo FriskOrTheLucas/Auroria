@@ -117,6 +117,15 @@ namespace AuroriaResources
             }
         }
 
+        public static string AssetGameCharacterFetchBodyColors
+        {
+            get
+            {
+                string result = $"http://assetgame.roblox.com/asset/CharacterFetch.ashx?userID={HeadColor}-{LeftArmcolor}-{LeftLegcolor}-{RightArmcolor}-{RightLegcolor}-{TorsoColor}";
+                return result;
+            }
+        }
+
         public static string CharacterAccesory
         {
             get
@@ -137,6 +146,10 @@ namespace AuroriaResources
                 if (ClientSettings.Ability.WillDieOnRedirect)
                 {
                     return BodyColors + CharacterAccesory; 
+                }
+                else if (ClientSettings.Ability.CharV2)
+                {
+                    return AssetGameCharacterFetchBodyColors + CharacterAccesory + "&placeId=1818";
                 }
                 else
                 {

@@ -22,12 +22,17 @@ namespace AuroriaResources
         // credits to kanvas because this is somewhat based on them
         // I was stumped on this for 2 days straight
 
-         static string[] domains = {
+         public static string[] domains = {
             "roblox.com",
             "www.roblox.com",
             "api.roblox.com",
             "clientsettings.api.roblox.com",
             "versioncompatibility.api.roblox.com",
+            "ephemeralcounters.api.roblox.com",
+            "assetgame.roblox.com",
+            "analytics.roblox.com",
+            "ecsv2.roblox.com",
+            "public.ecs.roblox.com",
             "data.roblox.com",
             "wiki.roblox.com",
             "rbxdbg.com",

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using AuroriaResources;
 
 namespace Auroria.NT
 {
@@ -14,25 +15,21 @@ namespace Auroria.NT
         {
             string[] entries =
             {
-                "",
-                "127.0.0.1\troblox.com",
-                "127.0.0.1\twww.roblox.com",
-                "127.0.0.1\tapi.roblox.com",
-                "127.0.0.1\tclientsettings.api.roblox.com",
-                "127.0.0.1\tversioncompatibility.api.roblox.com",
-                "127.0.0.1\twiki.roblox.com",
-                "127.0.0.1\tdata.roblox.com",
-                "127.0.0.1\trbxdbg.com",
-                "127.0.0.1\twww.rbxdbg.com",
+                ""
             };
 
-            try
+            foreach (string domain in Certificates.domains)
             {
-                File.AppendAllLines(HostFile, entries);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error writing hosts: {ex.Message}");
+                try
+                {
+                    string entry = $"127.0.0.1\t{domain}";
+                    entries[0] += entry + Environment.NewLine;
+                    File.AppendAllLines(HostFile, entries);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error writing hosts: {ex.Message}");
+                }
             }
         }
 
