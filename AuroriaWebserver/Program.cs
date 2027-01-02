@@ -37,7 +37,7 @@ namespace AuroriaWebserver
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Exception: {ex.Message} (If you closed out of the roblox window too quickly this can happen. If not, please report this issue.)");
+                    Console.WriteLine($"Exception: {ex} (If you closed out of the roblox window too quickly this can happen. If not, please report this issue.)");
                 }
             }
         }

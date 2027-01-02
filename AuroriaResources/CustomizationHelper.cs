@@ -21,7 +21,7 @@ namespace AuroriaResources
                 }
                 else if (ClientSettings.Ability.ApiChar)
                 {
-                    return PlayerSettings.GetHat1;
+                    return PlayerSettings.GetHat1 + ",";
                 }
                 else
                 {
@@ -44,7 +44,7 @@ namespace AuroriaResources
                 }
                 else if (ClientSettings.Ability.ApiChar)
                 {
-                    return PlayerSettings.GetHat2;
+                    return PlayerSettings.GetHat2 + ",";
                 }
                 else
                 {
@@ -67,7 +67,7 @@ namespace AuroriaResources
                 }
                 else if (ClientSettings.Ability.ApiChar)
                 {
-                    return PlayerSettings.GetHat3;
+                    return PlayerSettings.GetHat3 + ",";
                 }
                 else
                 {
@@ -90,7 +90,7 @@ namespace AuroriaResources
                 }
                 else if (ClientSettings.Ability.ApiChar)
                 {
-                    return PlayerSettings.GetFace;
+                    return PlayerSettings.GetFace + ",";
                 }
                 else
                 {
@@ -117,7 +117,7 @@ namespace AuroriaResources
                 }
                 else
                 {
-                    return "_" + PlayerSettings.GetHead;
+                    return "_" + PlayerSettings.GetHead + ",";
                 }
             }
         }
@@ -136,7 +136,7 @@ namespace AuroriaResources
                 }
                 else if (ClientSettings.Ability.ApiChar)
                 {
-                    return PlayerSettings.GetShirt;
+                    return PlayerSettings.GetShirt + ",";
                 }
                 else
                 {
@@ -163,7 +163,7 @@ namespace AuroriaResources
                 }
                 else
                 {
-                    return "_" + PlayerSettings.GetTShirt;
+                    return "_" + PlayerSettings.GetTShirt + ",";
                 }
             }
         }
