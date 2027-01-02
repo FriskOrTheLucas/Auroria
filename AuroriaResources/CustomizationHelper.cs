@@ -19,6 +19,10 @@ namespace AuroriaResources
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetHat1}";
                 }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetHat1;
+                }
                 else
                 {
                     return "_" + PlayerSettings.GetHat1;
@@ -37,6 +41,10 @@ namespace AuroriaResources
                 else if (ClientSettings.Ability.WillDieOnRedirect)
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetHat2}";
+                }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetHat2;
                 }
                 else
                 {
@@ -57,6 +65,10 @@ namespace AuroriaResources
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetHat3}";
                 }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetHat3;
+                }
                 else
                 {
                     return "_" + PlayerSettings.GetHat3;
@@ -75,6 +87,10 @@ namespace AuroriaResources
                 else if (ClientSettings.Ability.WillDieOnRedirect)
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetFace}";
+                }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetFace;
                 }
                 else
                 {
@@ -95,6 +111,10 @@ namespace AuroriaResources
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetHead}";
                 }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetHead;
+                }
                 else
                 {
                     return "_" + PlayerSettings.GetHead;
@@ -113,6 +133,10 @@ namespace AuroriaResources
                 else if (ClientSettings.Ability.WillDieOnRedirect)
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetShirt}";
+                }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetShirt;
                 }
                 else
                 {
@@ -133,6 +157,10 @@ namespace AuroriaResources
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetTShirt}";
                 }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetTShirt;
+                }
                 else
                 {
                     return "_" + PlayerSettings.GetTShirt;
@@ -151,6 +179,10 @@ namespace AuroriaResources
                 else if (ClientSettings.Ability.WillDieOnRedirect)
                 {
                     return $";http://www.roblox.com/asset/?id={PlayerSettings.GetPants}";
+                }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return PlayerSettings.GetPants;
                 }
                 else
                 {

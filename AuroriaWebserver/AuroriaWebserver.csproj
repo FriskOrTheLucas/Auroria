@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="API\AvatarFetch.cs" />
     <Compile Include="Asset\CharacterFetch.cs" />
     <Compile Include="Asset\GetScriptState.cs" />
     <Compile Include="Asset\ToolboxGet.cs" />

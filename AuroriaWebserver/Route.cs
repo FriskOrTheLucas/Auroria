@@ -3,6 +3,7 @@ using AuroriaWebserver.Game;
 using AuroriaWebserver.IDE;
 using AuroriaWebserver.staticHTML;
 using AuroriaWebserver.Get;
+using AuroriaWebserver.API;
 using System;
 using System.Net;
 using System.Text;
@@ -102,6 +103,11 @@ namespace AuroriaWebserver
             {
                 Console.WriteLine("Character Fetch recieved.");
                 CharacterFetch.HandleFetch(context);
+            }
+
+            if (AbsolutePath.Equals("/v1.1/avatar-fetch/") || AbsolutePath.Equals("/v1.1/avatar-fetch"))
+            {
+                AvatarFetch.HandleFetch(context);
             }
 
             if (AbsolutePath.Equals("/asset/getscriptstate.ashx"))

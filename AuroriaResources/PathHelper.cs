@@ -151,6 +151,10 @@ namespace AuroriaResources
                 {
                     return AssetGameCharacterFetchBodyColors + CharacterAccesory + "&placeId=1818";
                 }
+                else if (ClientSettings.Ability.ApiChar)
+                {
+                    return "https://api.roblox.com/v1.1/avatar-fetch/";
+                }
                 else
                 {
                     return CharacterFetchBodyColors + CharacterAccesory;
